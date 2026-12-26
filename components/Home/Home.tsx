@@ -4,6 +4,7 @@ import Welcome_Header from "@/components/Home/Welcome Header/Welcome_Header";
 import TripleESection from './TripleESection/TripleESection';
 import DownloadCV from './NavigationBar/DownloadCV';
 import Certifications from './Certifications/Certifications';
+import Projects from './Projects/Projects';
 
 const home = () => {
   return (
@@ -12,6 +13,7 @@ const home = () => {
     <Card />
     <TripleESection />
     <Certifications/>
+    <Projects />
     </>
   )
 }

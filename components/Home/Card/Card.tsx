@@ -22,7 +22,7 @@ const Card = () => {
   const toggle = () => setFlipped((f) => !f);
 
   return (
-    <div className='flex justify-center px-4 pt-6 pb-8'>
+    <div id='home' className='flex justify-center px-4 pt-6 pb-8 scroll-mt-20'>
       {/* FLIP WRAPPER */}
       <div
         role='button'

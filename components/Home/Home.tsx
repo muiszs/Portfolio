@@ -5,15 +5,18 @@ import TripleESection from './TripleESection/TripleESection';
 import DownloadCV from './NavigationBar/DownloadCV';
 import Certifications from './Certifications/Certifications';
 import Projects from './Projects/Projects';
+import Extracurricular from './Extracurricular/Extracurricular';
+import NavigationBar from './NavigationBar/NavigationBar';
 
 const home = () => {
   return (
     <>
-    <DownloadCV />
-    <Card />
+    <NavigationBar/>
+    <Card/>
     <TripleESection />
     <Certifications/>
-    <Projects />
+    <Projects/>
+    <Extracurricular/>
     </>
   )
 }

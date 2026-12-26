@@ -13,7 +13,7 @@ const TripleESection = () => {
   ];
 
   return (
-    <div className="bg-slate-900 flex justify-center px-3 pb-16 sm:px-6 md:px-8">
+    <div id='experience' className="bg-slate-900 flex justify-center px-3 pb-16 sm:px-6 md:px-8 scroll-mt-20">
       <div className="relative w-full max-w-4xl mt-4 sm:mt-8 md:mt-12">
 
         {/* TABS CONTAINER */}

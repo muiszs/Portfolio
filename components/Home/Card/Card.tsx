@@ -57,7 +57,7 @@ const Card = () => {
                   Ahmad Muizzuddin Ahmad Ridzuan
                 </h2>
                 <p className='text-xs sm:text-sm md:text-xl font-extrabold uppercase tracking-widest text-black/80'>
-                  Data Engineer
+                  Data Engineer / Data Scientist
                 </p>
               </div>
               <div className='flex flex-col items-end gap-1 text-[9px] md:text-xs font-black uppercase shrink-0'>
@@ -89,7 +89,7 @@ const Card = () => {
               <div className='flex flex-col flex-1 min-w-0 gap-2'>
                 <div>
                   <p className='text-sm md:text-lg font-black uppercase tracking-wide'>
-                    Data Engineer
+                    Building ETL Pipelines & Cloud Data Systems
                   </p>
                   <p className='text-xs md:text-base font-bold text-black/80'>
                     Seeking Job Opportunity

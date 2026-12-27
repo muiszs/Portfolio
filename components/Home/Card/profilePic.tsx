@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Muiz from '@/public/muiz_selfie.jpg'
+import Muiz from '@/public/muiz-selfie-new.jpeg'
 import React from 'react'
 
 const profilePic = () => {

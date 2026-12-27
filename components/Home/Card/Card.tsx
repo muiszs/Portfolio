@@ -137,9 +137,6 @@ const Card = () => {
                   <span className='inline-block rounded-md border-2 border-black bg-black text-[#FFD60A] px-3 py-1 text-[10px] md:text-xs font-black uppercase shadow-[3px_3px_0_0_#000]'>
                     Tap to flip
                   </span>
-                  <span className='text-[10px] font-black uppercase text-black/50'>
-                    ID: #007
-                  </span>
                 </div>
               </div>
             </div>
@@ -151,7 +148,7 @@ const Card = () => {
 
             <div className='relative border-b-[3px] border-black bg-[#FFD60A] -mx-4 md:-mx-6 -mt-4 md:-mt-6 px-5 py-3 mb-4 flex justify-between items-center'>
               <h3 className='text-lg md:text-2xl font-black uppercase tracking-wide'>
-                Technologies Endorsed
+                Technologies
               </h3>
               <span className='text-xs font-black border-2 border-black bg-white px-2 py-0.5'>
                 BACK

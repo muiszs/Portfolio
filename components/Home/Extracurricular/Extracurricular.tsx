@@ -11,10 +11,14 @@ interface Medal {
 }
 
 const medals: Medal[] = [
-  { event: 'National Pencak Silat Championship', level: 'Gold', year: '2024', category: 'Artistic Singles' },
-  { event: 'Inter-University Martial Arts Cup', level: 'Gold', year: '2023', category: 'Tanding Class B' },
-  { event: 'State Pencak Silat Open', level: 'Silver', year: '2022', category: 'Team Seni' },
-  { event: 'University Sports Carnival', level: 'Bronze', year: '2021', category: 'Sparring' },
+  { event: 'Usta Fighter 4.0 (FSSOUF 4.0)', level: 'Gold', year: '2025', category: 'Artistic Male Tunggal' },
+  { event: 'Kejuaraan Silat Kebangsaan-21', level: 'Bronze', year: '2025', category: 'Artistic Male Tunggal' },
+  { event: 'SUKAN IPT (SUKIPT 2024)', level: 'Silver', year: '2024', category: 'Artistic Male Regu' },
+  { event: 'Malaysian Varsity International Silat Championship 2024', level: 'Bronze', year: '2024', category: 'Artistic Male Regu' },
+  { event: 'Majlis Sukan Universiti Malaysia (MASUM 2024)', level: 'Silver', year: '2024', category: 'Artistic Male Regu' },
+  { event: 'Kejuaraan Silat Sirkit 2 Sukma Negeri Sembilan 2024', level: 'Silver', year: '2024', category: 'Artistic Male Tunggal' },
+  { event: 'Kejuaraan Silat Sirkit Sukma Negeri Sembilan 2023', level: 'Silver', year: '2023', category: 'Artistic Male Tunggal' },
+  // Add your remaining 6 medals here...
 ];
 
 const medalStyles: Record<Medal['level'], string> = {
@@ -40,88 +44,84 @@ const Extracurricular = () => {
 
         {/* Main Split Card */}
         <div className="relative rounded-2xl border-[3px] border-black bg-[#FFFCE0] text-black shadow-[8px_8px_0_0_#000] overflow-hidden">
-          
+
           {/* Top Yellow Stripe */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-black bg-[#FFD60A] px-4 sm:px-6 py-2.5">
             <span className="text-xs sm:text-sm font-black uppercase tracking-widest">
               Pencak Silat Sport Club
             </span>
             <span className="rounded border-2 border-black bg-white px-2.5 py-0.5 text-[10px] sm:text-xs font-black uppercase shadow-[2px_2px_0_0_#000]">
-              President • 2022 – 2024
+              President • 2024 – 2025
             </span>
           </div>
 
-          {/* Content Split */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 p-4 sm:p-6">
+          <div className="p-4 sm:p-6">
+            {/* TOP SPLIT: Photo (left) + Leadership Summary (right) */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
 
-            {/* LEFT: Medal Photo Frame (5 cols on desktop) */}
-            <div className="md:col-span-5 flex flex-col items-center">
-              <div className="relative w-full max-w-[260px] aspect-[4/5] rounded-xl border-[3px] border-black bg-[#C7B8EA] shadow-[6px_6px_0_0_#000] overflow-hidden -rotate-1">
-                <Image
-                  src="/images/silat-medal.jpg" // <-- replace with your photo path in /public
-                  alt="Ahmad Muizzuddin wearing Pencak Silat medals"
-                  fill
-                  className="object-cover"
-                />
-                
-                {/* Top-left "GOLD MEDALIST" stamp */}
-                <span className="absolute top-3 left-3 rounded-md border-2 border-black bg-[#FFD60A] px-2.5 py-0.5 text-[10px] font-black uppercase shadow-[2px_2px_0_0_#000]">
-                  Medalist
-                </span>
-              </div>
+              {/* LEFT: Photo Frame */}
+              <div className="md:col-span-4 flex flex-col items-center">
+                <div className="relative w-full max-w-[240px] aspect-[4/5] rounded-xl border-[3px] border-black bg-[#C7B8EA] shadow-[6px_6px_0_0_#000] overflow-hidden -rotate-1">
+                  <Image
+                    src="/muiz-w-flag.jpeg"
+                    alt="Ahmad Muizzuddin wearing Pencak Silat medals"
+                    fill
+                    className="object-cover"
+                  />
+                  <span className="absolute top-3 left-3 rounded-md border-2 border-black bg-[#FFD60A] px-2.5 py-0.5 text-[10px] font-black uppercase shadow-[2px_2px_0_0_#000]">
+                    Medalist
+                  </span>
+                </div>
 
-              {/* Photo caption / signature style */}
-              <p className="font-serif italic text-base sm:text-lg text-blue-950 mt-2 -rotate-1">
-                Pencak Silat Athlete
-              </p>
-            </div>
-
-            {/* RIGHT: Leadership & Medal Cabinet (7 cols on desktop) */}
-            <div className="md:col-span-7 flex flex-col justify-between gap-4">
-
-              {/* Leadership Summary */}
-              <div>
-                <h3 className="text-lg sm:text-xl font-black uppercase tracking-wide">
-                  Club President & Active Athlete
-                </h3>
-                <p className="text-xs sm:text-sm font-medium text-black/90 text-justify leading-relaxed mt-1.5">
-                  Led the university Pencak Silat club, organizing training sessions, mentoring new members, and coordinating national-level tournament logistics. Competed actively in both artistic (Seni) and sparring (Tanding) categories, bringing home multiple medals while maintaining academic excellence.
+                <p className="font-serif italic text-base sm:text-lg text-blue-950 mt-2 -rotate-1">
+                  Pencak Silat Athlete
                 </p>
               </div>
 
-              {/* Medal Cabinet Grid */}
-              <div>
-                <h4 className="text-xs font-black uppercase tracking-widest text-black/60 mb-2 border-b-2 border-dashed border-black/30 pb-1">
-                  Medal Cabinet
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {medals.map((m) => (
-                    <div
-                      key={m.event}
-                      className="flex items-start gap-2.5 rounded-xl border-2 border-black bg-white p-2.5 shadow-[3px_3px_0_0_#000]"
-                    >
-                      {/* Medal Badge */}
-                      <span
-                        className={`shrink-0 mt-0.5 inline-flex items-center justify-center rounded-md border-2 border-black px-2 py-0.5 text-[10px] font-black uppercase shadow-[1px_1px_0_0_#000] ${medalStyles[m.level]}`}
-                      >
-                        {m.level}
-                      </span>
-
-                      <div className="min-w-0">
-                        <p className="text-xs font-black uppercase leading-tight">
-                          {m.event}
-                        </p>
-                        <p className="text-[10px] font-bold text-black/60 mt-0.5">
-                          {m.category} • {m.year}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              {/* RIGHT: Leadership Summary */}
+              <div className="md:col-span-8 flex flex-col justify-center">
+                <h3 className="text-lg sm:text-xl font-black uppercase tracking-wide">
+                  Club President & Team Captain
+                </h3>
+                <p className="text-xs sm:text-sm font-medium text-black/90 text-justify leading-relaxed mt-1.5">
+                  Served as Team Captain across multiple tournaments, combining coaching and team leadership with operations, fundraising, and community building. Directed weekly training sessions, including stepping in as interim coach to maintain focus and discipline, while managing end-to-end tournament logistics across equipment, medical supplies, nutrition, accommodation, readiness, and punctuality. Strengthened club financial reserves by securing corporate sponsorships, designing and retailing custom merchandise, and running high-turnover tournaments, while expanding engagement through friendly matches, inter-university networking events, and extracurricular activities such as hiking trips, fitness testing, external training camps, and public demonstrations.
+                </p>
               </div>
 
             </div>
+
+            {/* BOTTOM FULL-WIDTH: Medal Cabinet */}
+            <div className="mt-6 border-t-2 border-dashed border-black/30 pt-4">
+              <h4 className="text-xs sm:text-sm font-black uppercase tracking-widest text-black/60 mb-3">
+                Medal Cabinet ({medals.length} Total)
+              </h4>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {medals.map((m) => (
+                  <div
+                    key={m.event}
+                    className="flex items-start gap-2.5 rounded-xl border-2 border-black bg-white p-2.5 shadow-[3px_3px_0_0_#000]"
+                  >
+                    {/* Medal Badge */}
+                    <span
+                      className={`shrink-0 mt-0.5 inline-flex items-center justify-center rounded-md border-2 border-black px-2 py-0.5 text-[10px] font-black uppercase shadow-[1px_1px_0_0_#000] ${medalStyles[m.level]}`}
+                    >
+                      {m.level}
+                    </span>
+
+                    <div className="min-w-0">
+                      <p className="text-xs font-black uppercase leading-tight">
+                        {m.event}
+                      </p>
+                      <p className="text-[10px] font-bold text-black/60 mt-0.5">
+                        {m.category} • {m.year}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
 

@@ -67,7 +67,7 @@ const Certifications = () => {
             Certifications
           </h2>
           <p className="text-slate-400 font-semibold text-sm sm:text-base mt-2">
-            Verified cloud, data, and engineering credentials.
+            Certifications in AI, LLM, and Python development.
           </p>
         </div>
 

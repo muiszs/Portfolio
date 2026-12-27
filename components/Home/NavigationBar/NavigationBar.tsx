@@ -31,7 +31,7 @@ const NavigationBar = () => {
           onClick={() => handleNavClick('home')}
           className="text-sm md:text-base font-black uppercase tracking-tight text-[#FFD60A] hover:text-white transition-colors"
         >
-          Ahmad M.
+          muiszs.
         </button>
 
         {/* Desktop Links */}

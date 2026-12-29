@@ -15,11 +15,22 @@ const technologies = [
   { src: '/logo/docker.png', alt: 'Docker', label: 'Docker' },
   { src: '/logo/kubernetes-logo.png', alt: 'Kubernetes', label: 'Kubernetes' },
   { src: '/logo/red-hat.svg', alt: 'RedHatOpenshift', label: 'Red Hat Openshift' },
+  { src: '/logo/git-logo.png', alt: 'Git', label: 'Git' },
+  { src: '/logo/powerbi-logo.jpeg', alt: 'PowerBI', label: 'PowerBI' },
+  { src: '/logo/pandas-logo.png', alt: 'Numpy', label: 'Numpy' },
+  { src: '/logo/mexcel-logo.jpeg', alt: 'MicrosoftExcel', label: 'Microsoft Excel' },
+  { src: '/logo/flask-logo.png', alt: 'Flask', label: 'Flask' },
+  { src: '/logo/scikit-logo.png', alt: 'ScikitLearn', label: 'Scikit-learn' },
 ];
 
 const Card = () => {
   const [flipped, setFlipped] = useState(false);
   const toggle = () => setFlipped((f) => !f);
+
+  // Helper so clicks on links never trigger the card flip
+  const stopFlip = (e: React.MouseEvent | React.PointerEvent) => {
+    e.stopPropagation();
+  };
 
   return (
     <div id='home' className='flex justify-center px-4 pt-6 pb-8 scroll-mt-20'>
@@ -38,14 +49,14 @@ const Card = () => {
         }}
         className='w-full max-w-[55rem] [perspective:1200px] flex items-center justify-center cursor-pointer select-none touch-manipulation'
       >
-        {/* Card Container — auto height on mobile, fixed on desktop */}
+        {/* Card Container — fixed height keeps the compact ID-card feel */}
         <div
-          className={`relative w-full h-[44rem] md:h-[31rem] rounded-[1.75rem] border-[3px] border-black shadow-[10px_10px_0_0_#000] transition-transform duration-500 [transform-style:preserve-3d] md:-rotate-1 ${
+          className={`relative w-full h-[52rem] md:h-[31rem] rounded-[1.75rem] border-[3px] border-black shadow-[10px_10px_0_0_#000] transition-transform duration-500 [transform-style:preserve-3d] md:-rotate-1 ${
             flipped ? '[transform:rotateY(180deg)]' : ''
           }`}
         >
           {/* ================= FRONT SIDE ================= */}
-          <div className='absolute inset-0 h-full w-full rounded-[1.75rem] bg-[#FFFCE0] text-black [backface-visibility:hidden] overflow-y-auto border-[3px] border-black'>
+          <div className='absolute inset-0 h-full w-full rounded-[1.75rem] bg-[#FFFCE0] text-black [backface-visibility:hidden] border-[3px] border-black overflow-hidden'>
             {/* Gloss + lines */}
             <div className='pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.55)_45%,rgba(255,255,255,0.15)_52%,transparent_60%)]' />
             <div className='pointer-events-none absolute inset-0 opacity-[0.07] bg-[repeating-linear-gradient(0deg,#000_0px,#000_1px,transparent_1px,transparent_4px)]' />
@@ -53,7 +64,7 @@ const Card = () => {
             {/* Header */}
             <div className='relative border-b-[3px] border-black bg-[#FFD60A] px-4 md:px-5 py-3 flex items-start justify-between gap-2'>
               <div className='min-w-0'>
-                <h2 className='text-base sm:text-xl md:text-3xl font-black uppercase tracking-tight leading-tight'>
+                <h2 className='text-sm sm:text-xl md:text-3xl font-black uppercase tracking-tight leading-tight break-words'>
                   Ahmad Muizzuddin Ahmad Ridzuan
                 </h2>
                 <p className='text-xs sm:text-sm md:text-xl font-extrabold uppercase tracking-widest text-black/80'>
@@ -68,12 +79,12 @@ const Card = () => {
               </div>
             </div>
 
-            {/* Body — auto height on mobile, no calc() */}
+            {/* Body — STACK on mobile, ROW on desktop */}
             <div className='relative flex flex-col md:flex-row p-4 md:p-5 gap-4 md:gap-5'>
               {/* LEFT: Picture + signature */}
               <div className='flex flex-col items-center md:items-start shrink-0 gap-1.5'>
                 <span className='text-[9px] md:text-xs font-black text-red-600 uppercase tracking-tighter'>
-                  EXPIRES: 99-99-99
+                  EXPIRES: UPON SUCCESS
                 </span>
 
                 <div className='relative w-28 h-28 md:w-48 md:h-52 rounded-xl overflow-hidden border-[3px] border-black bg-[#C7B8EA] shadow-[5px_5px_0_0_#000]'>
@@ -104,9 +115,24 @@ const Card = () => {
                     <span className='text-black/50 mr-1'>STATUS:</span>{' '}
                     <span className='text-red-600'>OPEN TO WORK</span>
                   </div>
+                  <div>
+                    <span className='text-black/50 mr-1'>EMAIL:</span>{' '}
+                    <a
+                      href='mailto:ahmadmuizzuddin037@gmail.com?subject=Job%20Opportunity%20for%20Ahmad%20Muizzuddin'
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        window.location.href = 'mailto:ahmadmuizzuddin037@gmail.com?subject=Job%20Opportunity%20for%20Ahmad%20Muizzuddin';
+                      }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      className='text-blue-700 underline decoration-2 underline-offset-2 hover:text-blue-900 break-all'
+                    >
+                      ahmadmuizzuddin037@gmail.com
+                    </a>
+                  </div>
                 </div>
 
-                <p className='text-[11px] md:text-xs font-medium text-black/80 text-justify leading-relaxed'>
+                <p className='text-[11px] md:text-xs font-medium text-black/80 text-left md:text-justify leading-relaxed'>
                   Data engineering and cloud deployment focused Computer Science graduate with hands-on experience in ETL pipelines, enterprise web dashboards, and containerized infrastructure. Skilled in Python, SQL, Docker, Kubernetes, and Red Hat OpenShift, with a strong foundation in data reconciliation and automated CI/CD workflows. Passionate about building reliable data pipelines and scalable systems for operational efficiency. Proven track record through an internship at Infineon Technologies AG and multiple end-to-end machine learning and API projects.
                 </p>
 
@@ -116,7 +142,8 @@ const Card = () => {
                     href='https://www.linkedin.com/in/ahmad-muizzuddin-353536253'
                     target='_blank'
                     rel='noopener noreferrer'
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={stopFlip}
+                    onPointerDown={stopFlip}
                     className='inline-flex items-center gap-1 rounded-md border-2 border-black bg-white px-3 py-1 text-[10px] md:text-xs font-black uppercase shadow-[3px_3px_0_0_#000] hover:bg-[#FFD60A] transition-colors'
                   >
                     LinkedIn
@@ -125,7 +152,8 @@ const Card = () => {
                     href='https://github.com/muiszs'
                     target='_blank'
                     rel='noopener noreferrer'
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={stopFlip}
+                    onPointerDown={stopFlip}
                     className='inline-flex items-center gap-1 rounded-md border-2 border-black bg-white px-3 py-1 text-[10px] md:text-xs font-black uppercase shadow-[3px_3px_0_0_#000] hover:bg-[#FFD60A] transition-colors'
                   >
                     GitHub
@@ -143,7 +171,7 @@ const Card = () => {
           </div>
 
           {/* ================= BACK SIDE ================= */}
-          <div className='absolute inset-0 h-full w-full rounded-[1.75rem] bg-[#FFFCE0] p-4 md:p-6 text-black [transform:rotateY(180deg)] [backface-visibility:hidden] overflow-y-auto border-[3px] border-black'>
+          <div className='absolute inset-0 h-full w-full rounded-[1.75rem] bg-[#FFFCE0] p-4 md:p-6 text-black [transform:rotateY(180deg)] [backface-visibility:hidden] border-[3px] border-black flex flex-col overflow-y-auto back-scroll'>
             <div className='pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_40%,rgba(255,255,255,0.4)_48%,transparent_56%)]' />
 
             <div className='relative border-b-[3px] border-black bg-[#FFD60A] -mx-4 md:-mx-6 -mt-4 md:-mt-6 px-5 py-3 mb-4 flex justify-between items-center'>
@@ -179,9 +207,10 @@ const Card = () => {
               ))}
             </div>
 
-            <p className='mt-20 text-[10px] font-black uppercase text-black/50 text-center'>
-              Tap again to return to front ID
-            </p>
+            
+
+            {/* Bottom fade hint so it's clear there's more to scroll */}
+            <div className='pointer-events-none sticky bottom-0 -mx-4 md:-mx-6 h-10 bg-gradient-to-t from-[#FFFCE0] to-transparent' />
           </div>
 
         </div>
